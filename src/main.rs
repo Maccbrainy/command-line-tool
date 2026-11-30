@@ -1,5 +1,7 @@
 use std::{env, error::Error, fs, process};
 
+use command_line_tool::search;
+
 fn main() {
     let args:Vec<String> = env::args().collect();
 
@@ -21,7 +23,10 @@ fn run(config: Config) -> Result<(), Box<dyn Error>>{
     let contents = fs::read_to_string(config.file_path)
         .expect("Should have been able to read the file");
 
-    println!("With text: \n{contents}");
+    for line in search(&config.query, &contents){
+        println!("{line}");
+    }
+    
     Ok(())
 }
 
